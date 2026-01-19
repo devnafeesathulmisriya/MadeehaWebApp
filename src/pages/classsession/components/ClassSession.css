@@ -1,0 +1,15 @@
+/* Hide LiveKit's built-in disconnect/leave button */
+.lk-button.lk-disconnect-button,
+.lk-disconnect-button {
+  display: none !important;
+}
+
+/* Optional: Style adjustments for better UX */
+.lk-video-conference {
+  background: #09090b;
+}
+
+.lk-control-bar {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+}

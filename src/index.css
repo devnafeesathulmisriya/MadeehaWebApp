@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif, 
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 
+    "Liberation Mono", "Courier New", monospace;
+  /* Islamic Dashboard Custom Colors - NEW PALETTE */
+  --color-islamic-green: #00843D; /* Primary */
+  --color-deep-crimson: #7E0B0B;  /* Secondary */
+  --color-golden-ochre: #C2922E;  /* Accent */
+  --color-forest-green: #004F24;  /* Support */
+  --color-pure-white: #FFFFFF;    /* Background */
+  --color-obsidian-black: #000000;/* Text */
+  
+  --color-maroon: #00843D;       /* LEADING ALIAS: Mapping old name to new Primary */
+  --color-deep-purple: #7E0B0B;  /* LEADING ALIAS: Mapping old name to new Secondary */
+  --color-dark-teal: #C2922E;    /* LEADING ALIAS: Mapping old name to new Accent */
+  --color-light-teal: #E6C87C;   /* Derived lighter gold for old light teal use */
+  --color-soft-cream: #FFFFFF;   /* Mapping cream to White */
+  --color-charcoal: #000000;     /* Mapping charcoal to Black */
+
+  --color-border: #e0e0e0;
+  --color-card-bg: #fff;
+  
+  /* Shadcn UI and Utility Variables */
+  --radius: 0.5rem;
+  --color-background: var(--color-pure-white);
+  --color-foreground: var(--color-obsidian-black);
+  --color-card: var(--color-card-bg);
+  --color-card-foreground: var(--color-obsidian-black);
+  --color-primary: var(--color-islamic-green);
+  --color-secondary: var(--color-deep-crimson);
+  --color-accent: var(--color-golden-ochre);
+  --color-muted: #f5f5f5;
+  --color-ring: var(--color-islamic-green);
+}
+
+/* Base resets and typography */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--color-pure-white);
+    color: var(--color-obsidian-black);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-obsidian-black);
+    line-height: 1.3;
+    font-weight: 600;
+  }
+
+  /* Custom Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-pure-white);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-golden-ochre);
+    border-radius: 4px;
+    opacity: 0.7;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-islamic-green);
+  }
+}
+
+/* Dashboard-specific cards and borders */
+@layer components {
+  /* General card style, matching your Card component */
+  .card {
+    background: var(--color-card-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 1px 3px 0 rgba(0,0,0,0.05);
+    transition: box-shadow 0.2s;
+  }
+  .card:hover {
+    box-shadow: 0 4px 12px 0 rgba(0, 132, 61, 0.08); /* Green tint shadow */
+    border-color: var(--color-golden-ochre);
+  }
+  /* Recent Activity Item styling */
+  .activity-item {
+    background: var(--color-pure-white);
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-border);
+    transition: border-color 0.2s;
+  }
+  .activity-item:hover {
+    border-color: var(--color-golden-ochre);
+  }
+  /* Upcoming Class styling */
+  .upcoming-class {
+    background: var(--color-pure-white);
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-border);
+    transition: border-color 0.2s;
+  }
+  .upcoming-class:hover {
+    border-color: var(--color-golden-ochre);
+  }
+  /* Stat card style from StatCard */
+  .stat-card {
+    background: var(--color-card-bg);
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 1px 3px 0 rgba(0,0,0,0.05);
+    transition: box-shadow 0.2s;
+  }
+  .stat-card.maroon {
+    border-color: var(--color-islamic-green); /* Mapped to Green */
+  }
+  .stat-card.purple {
+    border-color: var(--color-deep-crimson); /* Mapped to Crimson */
+  }
+  .stat-card.teal {
+    border-color: var(--color-golden-ochre); /* Mapped to Gold */
+  }
+
+  /* Sidebar styles for gradient branding */
+  .sidebar {
+    background: linear-gradient(180deg, var(--color-forest-green) 0%, var(--color-islamic-green) 100%);
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+  }
+}
+
+/* Utility: gradient backgrounds for Islamic effect */
+@layer utilities {
+  .gradient-islamic {
+    background: linear-gradient(135deg, var(--color-islamic-green) 0%, var(--color-forest-green) 100%);
+  }
+  /* Text gradients for headings or logos */
+  .text-gradient-islamic {
+    background: linear-gradient(135deg, var(--color-islamic-green) 0%, var(--color-forest-green) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+/* Add to your global CSS or component styles */
+.lk-button.lk-disconnect-button {
+  display: none !important;
+}
+
+@layer utilities {
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+}

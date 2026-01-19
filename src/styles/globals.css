@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Custom Color Palette - Modern Islamic Academy */
+  --color-maroon: #870A5A;
+  --color-deep-purple: #441154;
+  --color-dark-teal: #204B62;
+  --color-light-teal: #6F8E98;
+  --color-soft-cream: #FFFAF0;
+  --color-charcoal: #333333;
+  
+  /* Tailwind Color Mappings */
+  --color-primary: var(--color-maroon);
+  --color-secondary: var(--color-deep-purple);
+  --color-accent: var(--color-dark-teal);
+  --color-accent-light: var(--color-light-teal);
+  --color-background: var(--color-soft-cream);
+  --color-foreground: var(--color-charcoal);
+  
+  /* Shadcn mappings */
+  --color-border: #E0D5CC;
+  --color-input: #E0D5CC;
+  --color-ring: var(--color-maroon);
+  --color-card: #FFFFFF;
+  --color-card-foreground: var(--color-charcoal);
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: var(--color-charcoal);
+  --color-muted: #F5EFE7;
+  --color-muted-foreground: #666666;
+  --color-destructive: #DC2626;
+  --color-destructive-foreground: #FFFFFF;
+  
+  /* Spacing & Typography */
+  --radius: 0.5rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--color-soft-cream);
+  color: var(--color-charcoal);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-charcoal);
+  line-height: 1.3;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-soft-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-light-teal);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-dark-teal);
+}
