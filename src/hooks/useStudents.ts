@@ -346,10 +346,13 @@ export function useStudents() {
         throw profileError;
       }
 
-      // 5. Link Student Record
+      // 5. Link Student Record and Store Password
       const { error: linkError } = await supabase
         .from('students')
-        .update({ user_id: userId })
+        .update({
+          user_id: userId,
+          password_text: password
+        })
         .eq('id', student.id);
 
       if (linkError) throw linkError;
@@ -361,16 +364,109 @@ export function useStudents() {
 
     } catch (err) {
       console.error('[useStudents] Credential creation error:', err);
-      // Provide more specific error messages
+
+      // Handle "User already registered" by clearing old auth user and retrying
+      if (err instanceof Error && err.message.includes('User already registered')) {
+        try {
+          console.log('[useStudents] User exists, deleting old auth record...');
+          const { error: deleteError } = await supabase.rpc('delete_user_by_email', {
+            email_input: student.email
+          });
+
+          if (deleteError) throw deleteError;
+
+          // RE-RUN LOGIC
+          const retryPassword = Math.random().toString(36).slice(-8);
+
+          // Create Temp Client (Secondary Client) AGAIN
+          const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+          const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+          // @ts-ignore
+          const tempClient = createClient(supabaseUrl, supabaseAnonKey, {
+            auth: {
+              autoRefreshToken: false,
+              persistSession: false,
+              detectSessionInUrl: false,
+              storage: { getItem: () => null, setItem: () => { }, removeItem: () => { } }
+            }
+          });
+
+          const { data: authData, error: authError } = await tempClient.auth.signUp({
+            email: student.email,
+            password: retryPassword,
+          });
+
+          if (authError) throw authError;
+          if (!authData.user) throw new Error('Failed to create auth user');
+
+          const userId = authData.user.id;
+
+          // 4. Create Profile
+          const { error: profileError } = await supabase
+            .from('user_profiles')
+            .insert({
+              id: userId,
+              role: 'student',
+              name: student.name,
+              email: student.email,
+            });
+
+          if (profileError) console.error('Profile creation error:', profileError);
+
+          // 5. Link Student Record
+          const { error: linkError } = await supabase
+            .from('students')
+            .update({
+              user_id: userId,
+              password_text: retryPassword
+            })
+            .eq('id', student.id);
+
+          if (linkError) throw linkError;
+          await fetchStudents();
+          return { email: student.email, password: retryPassword };
+
+        } catch (retryErr) {
+          console.error('[useStudents] Retry failed:', retryErr);
+          throw retryErr;
+        }
+      }
+
       let msg = 'Failed to create credentials';
       if (err instanceof Error) {
-        if (err.message.includes('User already registered')) msg = 'User already registered with this email';
-        else msg = err.message;
+        msg = err.message;
       }
       setError(msg);
       throw new Error(msg);
     }
   }, [fetchStudents]);
+
+  // ============================================
+  // FETCH STUDENT CREDENTIALS
+  // ============================================
+  const fetchStudentCredentials = useCallback(async (studentId: string) => {
+    try {
+      const { data, error } = await supabase
+        .from('students')
+        .select('email, password_text')
+        .eq('id', studentId)
+        .single();
+
+      if (error) throw error;
+
+      if (data && data.password_text) {
+        return {
+          email: data.email,
+          password: data.password_text
+        };
+      }
+      return null;
+    } catch (err) {
+      console.error('[useStudents] Fetch credentials error:', err);
+      return null;
+    }
+  }, []);
 
   // ============================================
   // GET BATCHES (for filters)
@@ -416,5 +512,6 @@ export function useStudents() {
     deleteStudent,
     fetchBatches,
     createStudentCredentials,
+    fetchStudentCredentials,
   };
 }

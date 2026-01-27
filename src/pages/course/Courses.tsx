@@ -471,7 +471,7 @@ export function Courses() {
                     </div>
                     <div className="bg-white/30 backdrop-blur-sm rounded-lg p-3 border border-white/20">
                       <p className="text-xs text-[#666666] mb-1 font-medium">Price</p>
-                      <p className="text-sm text-[#00843D] font-bold">${course.price}</p>
+                      <p className="text-sm text-[#00843D] font-bold">₹{course.price}</p>
                     </div>
                     <div className="bg-white/30 backdrop-blur-sm rounded-lg p-3 border border-white/20">
                       <p className="text-xs text-[#666666] mb-1 font-medium">Students</p>

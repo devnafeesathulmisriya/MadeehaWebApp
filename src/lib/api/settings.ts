@@ -392,11 +392,21 @@ export async function changePassword(
   }
 
   // Log password change
-  await supabase.rpc('log_password_change', {
-    p_user_id: user.id,
-    p_ip_address: null,
-    p_user_agent: navigator.userAgent,
-  });
+  // Log password change (fire and forget / non-blocking)
+  try {
+    const { error: logError } = await supabase.rpc('log_password_change', {
+      p_user_id: user.id,
+      p_ip_address: null,
+      p_user_agent: navigator.userAgent,
+    });
+
+    if (logError) {
+      console.error('Failed to log password change:', logError);
+    }
+  } catch (err) {
+    console.error('Error logging password change:', err);
+    // Don't fail the request if logging fails, as password is already verified and changed
+  }
 }
 
 // =====================================================

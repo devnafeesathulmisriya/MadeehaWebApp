@@ -84,6 +84,7 @@ export function Students() {
     deleteStudent,
     fetchBatches,
     createStudentCredentials,
+    fetchStudentCredentials,
   } = useStudents();
 
   // Dialog states
@@ -245,10 +246,28 @@ export function Students() {
   };
 
   const handleCreateCredentials = async (student: StudentStatistics) => {
+    // Check if credentials exist first
     if (student.user_id) {
+      try {
+        const existingCreds = await fetchStudentCredentials(student.id);
+        if (existingCreds) {
+          setCreatedCredentials(existingCreds);
+          setStudentForCredentials(student);
+          setIsCredentialOpen(true);
+          toast({
+            title: "Credentials Found",
+            description: "Displaying existing login credentials.",
+            variant: "success",
+          });
+          return;
+        }
+      } catch {
+        // Ignore error and fall through to create new if needed or show error
+      }
+
       toast({
-        title: "Credentials Exist",
-        description: "This student already has login credentials.",
+        title: "Credentials Exist But Hidden",
+        description: "This student has login credentials but the password is not stored. Please reset if needed.",
         variant: "default",
       });
       return;
@@ -621,13 +640,13 @@ export function Students() {
                             <Edit className="h-3.5 w-3.5" />
                           </Button>
                         )}
-                        {canEdit && !student.user_id && (
+                        {canEdit && (
                           <Button
                             variant="ghost"
                             size="sm"
                             onClick={() => handleCreateCredentials(student)}
-                            className="h-7 w-7 p-0 text-amber-600 hover:text-amber-700 hover:bg-amber-50"
-                            title="Create Credentials"
+                            className={`h-7 w-7 p-0 ${student.user_id ? "text-green-600 hover:text-green-700 hover:bg-green-50" : "text-amber-600 hover:text-amber-700 hover:bg-amber-50"}`}
+                            title={student.user_id ? "View Credentials" : "Create Credentials"}
                           >
                             <Key className="h-3.5 w-3.5" />
                           </Button>
